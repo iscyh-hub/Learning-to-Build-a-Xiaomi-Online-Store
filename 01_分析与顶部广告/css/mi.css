@@ -1,0 +1,25 @@
+/* 顶部广告start */
+.header{
+    width: 100%;
+    height: 120px;
+    overflow:hidden;/* 超出容器部分隐藏 */
+    position: relative;/* 规范性写法，添加img的父级容器定位 *//* 父元素相对定位，作为子元素绝对定位的参照 */
+}
+
+/* 面试常见css问题
+    1.内容居中问题：一个大盒子中有个小盒子，如何让小盒子在大盒子中垂直和水平居中？
+        1.弹性盒子模型：水平居中+垂直居中
+        2.定位：绝对定位 + transform
+        3.表格：display: table;         父元素模拟表格
+                display: table-cell;    子元素模拟单元格
+                text-align: center;     水平居中 
+                vertical-align: middle; 垂直居中 
+*/
+
+.header img{
+    height: 120px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);/* 图片居中使用方法position+left+translatex */
+}
+/* 顶部广告end */

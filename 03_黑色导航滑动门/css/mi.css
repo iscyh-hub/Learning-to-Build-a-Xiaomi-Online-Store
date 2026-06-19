@@ -1,0 +1,128 @@
+/* 顶部广告start */
+.header{
+    width: 100%;
+    height: 120px;
+    overflow:hidden;/* 超出容器部分隐藏 */
+    position: relative;/* 规范性写法，添加img的父级容器定位 *//* 父元素相对定位，作为子元素绝对定位的参照 */
+}
+/* 面试常见css问题
+    1.内容居中问题：一个大盒子中有个小盒子，如何让小盒子在大盒子中垂直和水平居中？
+        1.弹性盒子模型：水平居中+垂直居中
+        2.定位：绝对定位 + transform
+        3.表格：display: table;         父元素模拟表格
+                display: table-cell;    子元素模拟单元格
+                text-align: center;     水平居中 
+                vertical-align: middle; 垂直居中 
+*/
+.header img{
+    height: 120px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);/* 图片居中使用方法position+left+translatex */
+}
+/* 顶部广告end */
+
+/* 黑色导航栏start */
+.black-nav{
+    width: 100%;
+    height: 40px;
+    line-height: 40px;/* 一行上下居中用line-height */
+    background-color: #333;
+    font-size: 12px;
+}
+.black-nav .wrap{
+    width: 1226px;
+    margin: 0 auto;
+}
+.black-nav .wrap .black-nav-left{
+    float: left;
+}
+.black-nav .wrap .black-nav-right{
+    float: right;
+}
+.black-nav .wrap li{
+    float: left;
+    position: relative;
+}
+.black-nav a{
+    color: #b0b0b0;
+}
+.black-nav .wrap li span{
+    color:#424242;
+    margin: 0 3.6px;
+}
+.black-nav .wrap li .download{
+    width: 124px;
+    height: 0px;
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(0,0,0,.2);
+    position: absolute;
+    top:40px;
+    left: 50%;
+    margin-left:-62px;
+    overflow: hidden;
+}
+.black-nav .wrap li .download img{
+    width: 90px;
+    margin: 18px auto 0;/* 上、左右、下 */
+}
+.black-nav .wrap li .download p{
+    color: #333;
+    font-size: 14px;
+    line-height: 14px;
+}
+.black-nav-left li:hover>.download{
+    height: 148px;
+}
+.stri{
+    width: 0;
+    height: 0;
+    border-bottom: 8px solid #fff;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    margin-left: -8px;
+    display: none;
+}
+.black-nav-left li:hover .stri{
+    display: block;
+}
+.cart{
+    width: 120px;
+    white-space: nowrap; /* 强制不换行 */
+    height: 40px;
+    background-color: #424242;
+    margin-left: 25px;
+}
+.cart:hover{
+    background-color: #fff;
+}
+.cart:hover>a{
+    color: #ff6700;
+}
+.cart i{
+    font-style: normal;
+    margin-right:8px;
+}
+.cart-list{
+    width: 316px;
+    height: 0px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    position: absolute;
+    right: 0;
+    top: 40px;
+    color: #424242;
+    overflow: hidden;
+    line-height: 100px;
+}
+.cart:hover>.cart-list{ 
+    height: 100px;
+}
+/* line-height
+    1.控制文本的垂直间距:通常正文阅读的最佳舒适区是 1.5 ~ 1.8 倍（相对于字体大小）
+    2.决定“行盒（Line Box）”的高度:容器的高度 = 行数 × line-height。所以，line-height 是撑开盒子高度的根本原因
+    3.实现“单行文本”的垂直居中:让容器的 height 等于 line-height，此时上下两边多余的“半行距”会把文字挤到正中间。 */
+/* 黑色导航栏end */

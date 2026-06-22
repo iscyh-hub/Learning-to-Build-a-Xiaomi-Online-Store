@@ -1,0 +1,448 @@
+/* 顶部广告start */
+.header{
+    width: 100%;
+    height: 120px;
+    overflow:hidden;/* 超出容器部分隐藏 */
+    position: relative;/* 规范性写法，添加img的父级容器定位 *//* 父元素相对定位，作为子元素绝对定位的参照 */
+}
+/* 面试常见css问题
+    1.内容居中问题：一个大盒子中有个小盒子，如何让小盒子在大盒子中垂直和水平居中？
+        1.弹性盒子模型：水平居中+垂直居中
+        2.定位：绝对定位 + transform
+        3.表格：display: table;         父元素模拟表格
+                display: table-cell;    子元素模拟单元格
+                text-align: center;     水平居中 
+                vertical-align: middle; 垂直居中 
+*/
+.header img{
+    height: 120px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);/* 图片居中使用方法position+left+translatex */
+}
+/* 顶部广告end */
+
+/* 黑色导航栏start */
+.black-nav{
+    width: 100%;
+    height: 40px;
+    line-height: 40px;/* 一行上下居中用line-height */
+    background-color: #333;
+    font-size: 12px;
+}
+.wrap{
+    width: 1226px;
+    margin: 0 auto;
+}
+.black-nav .wrap .black-nav-left{
+    float: left;
+}
+.black-nav .wrap .black-nav-right{
+    float: right;
+}
+.black-nav .wrap li{
+    float: left;
+    position: relative;
+}
+.black-nav a{
+    color: #b0b0b0;
+}
+.black-nav .wrap li span{
+    color:#424242;
+    margin: 0 3.6px;
+}
+.black-nav .wrap li .download{
+    width: 124px;
+    height: 0px;
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(0,0,0,.2);
+    position: absolute;
+    top:40px;
+    left: 50%;
+    margin-left:-62px;
+    overflow: hidden;
+    z-index: 100;  /* ← 添加这一行，确保购物车下拉在最上层 */
+}
+.black-nav .wrap li .download img{
+    width: 90px;
+    margin: 18px auto 0;/* 上、左右、下 */
+}
+.black-nav .wrap li .download p{
+    color: #333;
+    font-size: 14px;
+    line-height: 14px;
+}
+.black-nav-left li:hover>.download{
+    height: 148px;
+}
+.stri{
+    width: 0;
+    height: 0;
+    border-bottom: 8px solid #fff;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    margin-left: -8px;
+    display: none;
+}
+.black-nav-left li:hover .stri{
+    display: block;
+}
+.cart{
+    width: 120px;
+    white-space: nowrap; /* 强制不换行 */
+    height: 40px;
+    background-color: #424242;
+    margin-left: 25px;
+}
+.cart:hover{
+    background-color: #fff;
+}
+.cart:hover>a{
+    color: #ff6700;
+}
+.cart i{
+    font-style: normal;
+    margin-right:8px;
+}
+.cart-list{
+    width: 316px;
+    height: 0px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    position: absolute;
+    right: 0;
+    top: 40px;
+    color: #424242;
+    overflow: hidden;
+    line-height: 100px;
+    z-index: 100;  /* ← 添加这一行，确保购物车下拉在最上层 */
+}
+.cart:hover>.cart-list{ 
+    height: 100px;
+}
+/* line-height
+    1.控制文本的垂直间距:通常正文阅读的最佳舒适区是 1.5 ~ 1.8 倍（相对于字体大小）
+    2.决定“行盒（Line Box）”的高度:容器的高度 = 行数 × line-height。所以，line-height 是撑开盒子高度的根本原因
+    3.实现“单行文本”的垂直居中:让容器的 height 等于 line-height，此时上下两边多余的“半行距”会把文字挤到正中间。 */
+/* 黑色导航栏end */
+
+/* 白色导航栏start */
+.white-nav{ 
+    width: 100%;
+    height: 100px;
+    background: #fff;
+    position: relative;
+}
+.logo{ 
+    width: 55px;
+    height: 55px;
+    background-color: #ff6700;
+    float: left;
+    margin-top:22.5px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 15px;
+}
+.logo>img{ 
+    width: 100%;
+    height: 100%;
+    position:absolute;
+    top: 0;
+    transition: all 0.2s;
+}
+.mi-home{
+    left: -55px;
+}
+.mi-logo{
+    left: 0;
+}
+.logo:hover>.mi-home{ 
+    left: 0;
+} 
+.logo:hover>.mi-logo{ 
+    left: 55px;
+}
+.nav-bar{ 
+    width: 875px;
+    height: 100px;
+    line-height: 100px;
+    float: left;
+}
+.search{ 
+    width: 296px;
+    height: 100px;
+    float: right;
+}
+.nav-bar li{
+    float: left;
+}
+.nav-bar li a{
+    color: #333;
+    padding: 0 10px;
+}
+.nav-bar li a:hover{
+    color: #ff6700;
+}
+.nav-bar ul li img{
+    margin-top: 22.5px;
+}
+.search input{ 
+    /* 296-244=52 */
+    width: 244px;
+    height: 50px;
+    float: left ;
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+    margin-top: 25px;
+    padding: 0 10px;
+    outline: none;
+    border-right: 0px;
+}
+.search button{ 
+    width: 52px;
+    height: 50px;
+    float: right;
+    border: 1px solid #e0e0e0;
+    margin-top: 25px;
+}
+.search button:hover{
+    background-color: #ff6700;
+    color: #fff;
+}
+.nav-bar-list{ 
+    width: 100%;
+    height: 229px;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    box-shadow: 0 3px 4px rgba(0,0,0,.1);
+    position: absolute;
+    left: 0;
+    top: 100px;
+    display: none;
+    z-index: 100;  /* ← 添加这一行，确保购物车下拉在最上层 */
+}
+.nav-bar li:hover>.nav-bar-list{
+    display: block; 
+}
+.nav-bar-list li{ 
+    line-height: normal;
+    border-right: 1px solid #eee;
+}
+.nav-bar-list .name{ 
+    font-size: 12px;
+    color: #333;
+}
+.nav-bar-list .price{ 
+    color: #ff6700;
+}
+/* 白色导航end */
+/* banner start */
+.banner{ 
+    width: 100%;
+    height: 460px;
+}
+.banner-img{ 
+    width: 100%;
+}
+.banner>.wrap{
+    position: relative;
+}
+.slide{
+    width: 234px;
+    height: 420px;
+    padding: 20px 0;
+    background-color: rgba(105,101,101,.6);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.slide>ul>li{
+    height: 42px;
+    line-height: 42px;
+    text-align: left;
+    padding-left: 30px;
+    font-size: 14px;
+}
+.slide>ul>li>a{
+    color: #fff;
+}
+.slide i{
+    float: right;
+    padding-right: 20px;
+}
+.slide>ul>li:hover{
+    background-color: #ff6700;
+}
+.slide-list{ 
+    width:992px;
+    height: 460px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    position: absolute;
+    top: 0;
+    left: 234px;
+    border-left: none;
+    box-sizing: border-box;
+    box-shadow: 0 8px 16px rgba(0,0,0,.18);
+    display: none;
+}
+.slide-list ul{ 
+    width: 100%;
+}
+.slide-list ul li{
+    width: 240px;
+    height: 76px;
+    float:left;
+    padding: 18px 0 18px 20px;
+    box-sizing: border-box;
+    line-height: 76px;
+}
+.slide-list img{
+    width:40px;
+    margin-right: 10px;
+}
+.slide-list span{
+    color: #333;
+    font-size: 14px;
+    position: relative;
+    top:-10px;
+}
+.slide li:hover .slide-list{
+    display: block;
+}
+.slide-list li:hover span{
+    color: #ff6700;
+}
+/* banner end */
+
+/* 广告模块start */
+.ad{
+    width: 100%;
+    height: 170px;
+    padding: 14px 0;
+    background-color: #fff;
+}
+.ad-aside{ 
+    width: 234px;
+    height: 170px;
+    background-color: #5f5750;
+    padding: 3px;
+    box-sizing: border-box;
+    font-size: 12px;
+    float: left;
+}
+.ad-aside li{ 
+    float: left;
+    /* 234-6=228/3=76 */
+    width: 76px;
+    /* 170-6=164/2=82 */
+    height: 82px;
+    padding-top: 18px;
+    box-sizing: border-box;
+    opacity: 0.7;
+}
+.ad-aside li i{
+    font-size: 24px;
+    margin-bottom: 4px;
+    display: block;
+    color: #fff;
+}
+.ad-aside p{
+    color: #fff;
+}
+.ad-aside li:hover{
+    opacity: 1;
+}
+.ad-img{
+    /* 992/3=330 */
+    /* 316*3=948 */
+    /* 992-948=44 /3*/
+    width: 316px;
+    height: 170px;
+    margin-left: 14.6px;
+    float: left;
+}
+.ad-img img{ 
+    width: 100%;
+}
+/* 广告模块end */
+
+/* 内容模块start */
+.content{ 
+    width: 100%;
+    background-color: #f1f1f1;
+    overflow: hidden;
+    padding: 4px 0 12px;
+}
+/* 内容模块end */
+
+/* 手机模块start */ 
+.title{
+    text-align: left;
+    color: #333;
+    font-size: 22px;
+    font-weight: 200;
+    line-height: 58px;
+}
+.phone-box{
+    width: 100%;
+    height: 614px;
+    
+    
+}
+.phone-box-left{
+    width: 234px;
+    height: 100%;
+    float: left;
+}
+.phone-box-right{
+    width: 992px;
+    height: 614px;
+    float: left;
+}
+.item{
+    width: 234px;
+    height: 300px;
+    background: #fff;
+    padding: 20px 0;
+    margin: 0 0 14px 14px;
+    float: left;
+    box-sizing: border-box;
+    transition: all 0.2s linear;
+}
+.item:hover{
+    transform: translateX(-2px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.1);
+}
+.item-img{
+    width: 160px;
+    margin-bottom: 19px;
+}
+.item-name{
+    width: 214px;
+    height: 21px;
+    color: #333;
+    line-height: 21px;
+    margin: 0 auto 2px;
+}
+.item-desc{
+    width: 214px;
+    height: 18px;
+    color: #b0b0b0;
+    font-size: 14px;
+    line-height: 18px;
+    margin: 0 auto 10px;
+}
+.item-price{
+    color: #ff6700;
+    font-size: 14px;
+}
+.big-img{
+    width: 100%;
+    height: 120px;
+    margin:20px 0;
+}
+/* 手机模块end */ 
